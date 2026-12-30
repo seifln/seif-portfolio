@@ -68,7 +68,7 @@ export const PORTFOLIO_PROFILE = {
   githubUrl: 'https://github.com/seifln',
   githubHandle: 'seifln',
   // Update this single line once you customize your LinkedIn slug
-  linkedinUrl: 'https://www.linkedin.com/in/seif-khaled-7729aa274/',
+  linkedinUrl: 'https://www.linkedin.com/in/seif-khaled-dev/',
   cvUrl: 'Seif_Khaled_Abdelsalam_CV.pdf',
   currentCompany: {
     name: 'The Egyptian Company for Services & Collection, Ltd',
