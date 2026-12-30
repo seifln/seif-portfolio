@@ -1,4 +1,7 @@
 <div #portfolioRoot class="relative min-h-screen flex flex-col">
+  <!-- Full-Viewport Interactive Illuminated Grid + Aurora Trail Backdrop -->
+  <app-interactive-backdrop></app-interactive-backdrop>
+
   <!-- Scroll Progress Glow Line -->
   <div class="fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none">
     <div
@@ -111,13 +114,12 @@
     }
   </header>
 
-  <main class="flex-1">
+  <main class="relative z-10 flex-1">
     <!-- HERO SECTION (Asymmetric Visual-First Split) -->
-    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+    <section id="hero" class="relative pt-28 pb-14 sm:pt-32 sm:pb-16 overflow-hidden">
       <!-- Ambient Floating Aurora Orbs -->
       <div class="aurora-orb-1 absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-indigo-500/20 dark:bg-indigo-500/20 blur-[110px] pointer-events-none"></div>
       <div class="aurora-orb-2 absolute top-16 right-1/6 h-[360px] w-[360px] rounded-full bg-cyan-400/15 dark:bg-cyan-500/15 blur-[110px] pointer-events-none"></div>
-      <div class="absolute inset-0 bg-dot-grid opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)] pointer-events-none"></div>
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -312,7 +314,7 @@
     </section>
 
     <!-- ANIMATED KPI COUNTERS -->
-    <section class="metrics-strip py-14 sm:py-16">
+    <section class="metrics-strip py-10 sm:py-12">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           @for (metric of metrics; track metric.label; let idx = $index) {
@@ -345,8 +347,15 @@
       </div>
     </section>
 
+    <!-- Luminous Beam Divider -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center gap-3">
+      <span class="font-mono text-[11px] text-indigo-400/60 select-none">+</span>
+      <div class="section-beam"></div>
+      <span class="font-mono text-[11px] text-cyan-400/60 select-none">+</span>
+    </div>
+
     <!-- ENTERPRISE BENTO GRID (VISUAL-FIRST + CLICK TO INSPECT) -->
-    <section id="work" class="py-16 sm:py-24">
+    <section id="work" class="relative py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="gsap-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -536,8 +545,15 @@
       </div>
     </section>
 
+    <!-- Luminous Beam Divider -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center gap-3">
+      <span class="font-mono text-[11px] text-indigo-400/60 select-none">+</span>
+      <div class="section-beam"></div>
+      <span class="font-mono text-[11px] text-cyan-400/60 select-none">+</span>
+    </div>
+
     <!-- VISUAL PROJECT SHOWCASE -->
-    <section id="projects" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <section id="projects" class="relative py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="gsap-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
           <div>
@@ -696,8 +712,15 @@
       </div>
     </section>
 
+    <!-- Luminous Beam Divider -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center gap-3">
+      <span class="font-mono text-[11px] text-indigo-400/60 select-none">+</span>
+      <div class="section-beam"></div>
+      <span class="font-mono text-[11px] text-cyan-400/60 select-none">+</span>
+    </div>
+
     <!-- INTERACTIVE TECH STACK EXPLORER -->
-    <section id="stack" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <section id="stack" class="relative py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
           <div>
@@ -744,8 +767,15 @@
       </div>
     </section>
 
+    <!-- Luminous Beam Divider -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center gap-3">
+      <span class="font-mono text-[11px] text-indigo-400/60 select-none">+</span>
+      <div class="section-beam"></div>
+      <span class="font-mono text-[11px] text-cyan-400/60 select-none">+</span>
+    </div>
+
     <!-- COMPACT JOURNEY + VERIFIED CREDENTIALS SPLIT -->
-    <section id="journey" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <section id="journey" class="relative py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <!-- Left: Glowing Timeline -->
@@ -850,8 +880,15 @@
       </div>
     </section>
 
+    <!-- Luminous Beam Divider -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center gap-3">
+      <span class="font-mono text-[11px] text-indigo-400/60 select-none">+</span>
+      <div class="section-beam"></div>
+      <span class="font-mono text-[11px] text-cyan-400/60 select-none">+</span>
+    </div>
+
     <!-- AURORA CONTACT CTA -->
-    <section id="contact" class="py-16 sm:py-24">
+    <section id="contact" class="relative py-12 sm:py-16">
       <div class="max-w-4xl mx-auto px-5 sm:px-8">
         <div
           (mousemove)="onCardMouseMove($event)"
@@ -905,7 +942,7 @@
   </main>
 
   <!-- Minimalist Footer -->
-  <footer class="border-t border-black/[0.06] dark:border-white/[0.06] py-7">
+  <footer class="relative z-10 border-t border-black/[0.06] dark:border-white/[0.06] py-7">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#8A8F98]">
       <span>© {{ currentYear }} {{ profile.name }}</span>
       <span class="font-mono text-[11px]">Angular 22 (Zoneless) · Tailwind CSS · GSAP</span>

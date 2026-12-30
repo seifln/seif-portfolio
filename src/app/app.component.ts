@@ -24,6 +24,7 @@ import {
   SKILLS_LIST,
 } from './data/portfolio.data';
 import { ThemeService } from './services/theme.service';
+import { InteractiveBackdropComponent } from './components/interactive-backdrop.component';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,7 +34,7 @@ type SkillFilter = 'all' | 'backend' | 'database' | 'frontend' | 'ai-devops';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, InteractiveBackdropComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
