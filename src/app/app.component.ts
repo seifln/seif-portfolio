@@ -1,9 +1,9 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   HostListener,
   OnDestroy,
-  AfterViewInit,
   ViewChild,
   computed,
   inject,
@@ -13,20 +13,22 @@ import { CommonModule } from '@angular/common';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  AI_ARCHITECTURE_HIGHLIGHT,
   CERTIFICATIONS,
   ENTERPRISE_CASE_STUDIES,
+  EnterpriseCaseStudy,
   FEATURED_PROJECTS,
   IMPACT_METRICS,
   JOURNEY_TIMELINE,
+  MARQUEE_STACK,
   PORTFOLIO_PROFILE,
-  SKILL_GROUPS,
+  SKILLS_LIST,
 } from './data/portfolio.data';
 import { ThemeService } from './services/theme.service';
 
 gsap.registerPlugin(ScrollTrigger);
 
 type ProjectFilter = 'all' | 'dotnet' | 'angular' | 'fullstack';
+type SkillFilter = 'all' | 'backend' | 'database' | 'frontend' | 'ai-devops';
 
 @Component({
   selector: 'app-root',
@@ -42,43 +44,67 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly themeService = inject(ThemeService);
 
   readonly profile = PORTFOLIO_PROFILE;
+  readonly marqueeItems = MARQUEE_STACK;
   readonly metrics = IMPACT_METRICS;
   readonly caseStudies = ENTERPRISE_CASE_STUDIES;
-  readonly aiHighlight = AI_ARCHITECTURE_HIGHLIGHT;
   readonly projects = FEATURED_PROJECTS;
   readonly journey = JOURNEY_TIMELINE;
-  readonly skillGroups = SKILL_GROUPS;
+  readonly skills = SKILLS_LIST;
   readonly certifications = CERTIFICATIONS;
 
+  readonly gpsSignals = [
+    'OS Mock',
+    'Altitude',
+    'Zero-Jitter',
+    'Cell Tower',
+    'Velocity',
+    'DOM Tamper',
+    'EXIF Meta',
+  ];
+
   readonly navItems = [
-    { id: 'work', label: 'Work' },
+    { id: 'work', label: 'Systems' },
     { id: 'projects', label: 'Projects' },
-    { id: 'journey', label: 'Journey' },
     { id: 'stack', label: 'Stack' },
-    { id: 'credentials', label: 'Credentials' },
+    { id: 'journey', label: 'Journey' },
     { id: 'contact', label: 'Contact' },
   ];
 
   readonly projectFilters: { id: ProjectFilter; label: string }[] = [
-    { id: 'all', label: 'All Projects' },
+    { id: 'all', label: 'All' },
     { id: 'dotnet', label: '.NET / C#' },
-    { id: 'angular', label: 'Angular 19' },
+    { id: 'angular', label: 'Angular' },
     { id: 'fullstack', label: 'Full-Stack' },
   ];
 
+  readonly skillFilters: { id: SkillFilter; label: string }[] = [
+    { id: 'all', label: 'All Stack' },
+    { id: 'backend', label: 'Backend & .NET' },
+    { id: 'database', label: 'SQL & Azure DBA' },
+    { id: 'frontend', label: 'Frontend & UI' },
+    { id: 'ai-devops', label: 'AI & DevOps' },
+  ];
+
   readonly activeFilter = signal<ProjectFilter>('all');
+  readonly activeSkillTab = signal<SkillFilter>('all');
+  readonly selectedCaseStudy = signal<EnterpriseCaseStudy | null>(null);
   readonly activeSection = signal<string>('hero');
   readonly scrollProgress = signal<number>(0);
   readonly mobileMenuOpen = signal<boolean>(false);
   readonly emailCopied = signal<boolean>(false);
   readonly currentYear = new Date().getFullYear();
 
+  // Animated KPI counter values driven by GSAP (100% zoneless-safe via Signals!)
+  readonly animatedCounts = signal<number[]>(IMPACT_METRICS.map((m) => m.targetNumber));
+
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
-    if (filter === 'all') {
-      return this.projects;
-    }
-    return this.projects.filter((p) => p.category === filter);
+    return filter === 'all' ? this.projects : this.projects.filter((p) => p.category === filter);
+  });
+
+  readonly filteredSkills = computed(() => {
+    const tab = this.activeSkillTab();
+    return tab === 'all' ? this.skills : this.skills.filter((s) => s.category === tab);
   });
 
   private gsapCtx?: gsap.Context;
@@ -92,14 +118,21 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     const progress = scrollHeight > 0 ? Math.min(100, (scrollTop / scrollHeight) * 100) : 0;
     this.scrollProgress.set(progress);
 
-    const sectionIds = ['hero', 'work', 'projects', 'journey', 'stack', 'credentials', 'contact'];
-    const offset = scrollTop + 180;
+    const sectionIds = ['hero', 'work', 'projects', 'stack', 'journey', 'contact'];
+    const offset = scrollTop + 200;
     for (let i = sectionIds.length - 1; i >= 0; i--) {
       const el = document.getElementById(sectionIds[i]);
       if (el && el.offsetTop <= offset) {
         this.activeSection.set(sectionIds[i]);
         break;
       }
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.selectedCaseStudy()) {
+      this.closeCaseStudy();
     }
   }
 
@@ -113,23 +146,76 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
 
     this.gsapCtx = gsap.context(() => {
-      // Crisp Hero Entrance
-      gsap.from('.hero-stagger', {
-        y: 20,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
+      // 1. Hero kinetic entrance
+      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      heroTl
+        .from('.hero-stagger', {
+          y: 28,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          clearProps: 'transform,opacity',
+        })
+        .from(
+          '.hero-console',
+          {
+            y: 32,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.9,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.55'
+        )
+        .from(
+          '.telemetry-fill',
+          {
+            scaleX: 0,
+            transformOrigin: 'left center',
+            duration: 1.1,
+            stagger: 0.12,
+            ease: 'power3.out',
+          },
+          '-=0.45'
+        );
 
-      // Scroll-triggered reveal for section headers & cards
+      // 2. Animated KPI Counters on scroll
+      const counterTrigger = this.portfolioRoot.nativeElement.querySelector('.metrics-strip');
+      if (counterTrigger) {
+        ScrollTrigger.create({
+          trigger: counterTrigger,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            const state = this.metrics.map(() => ({ val: 0 }));
+            this.animatedCounts.set(this.metrics.map(() => 0));
+            this.metrics.forEach((metric, index) => {
+              gsap.to(state[index], {
+                val: metric.targetNumber,
+                duration: 1.35,
+                delay: index * 0.08,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  this.animatedCounts.update((arr) => {
+                    const next = [...arr];
+                    next[index] = Math.round(state[index].val);
+                    return next;
+                  });
+                },
+              });
+            });
+          },
+        });
+      }
+
+      // 3. Bento & Section Kinetic Reveals (scale + glide)
       const revealEls = gsap.utils.toArray<HTMLElement>('.gsap-reveal');
       revealEls.forEach((el) => {
         gsap.from(el, {
-          y: 24,
+          y: 30,
+          scale: 0.98,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.72,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -140,7 +226,23 @@ export class AppComponent implements AfterViewInit, OnDestroy {
         });
       });
 
-      // Journey timeline vertical line draw
+      // 4. SQL Before/After bar chart growth animation
+      const sqlBars = gsap.utils.toArray<HTMLElement>('.sql-bar-grow');
+      sqlBars.forEach((bar) => {
+        gsap.from(bar, {
+          scaleX: 0,
+          transformOrigin: 'left center',
+          duration: 1.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: bar,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // 5. Journey timeline glowing beam draw
       const timelineLine = this.portfolioRoot.nativeElement.querySelector('.timeline-progress');
       if (timelineLine) {
         gsap.fromTo(
@@ -151,9 +253,9 @@ export class AppComponent implements AfterViewInit, OnDestroy {
             ease: 'none',
             scrollTrigger: {
               trigger: '.timeline-container',
-              start: 'top 75%',
-              end: 'bottom 65%',
-              scrub: 0.4,
+              start: 'top 78%',
+              end: 'bottom 68%',
+              scrub: 0.45,
             },
           }
         );
@@ -168,8 +270,34 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  onCardMouseMove(event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement | null;
+    if (!target) {
+      return;
+    }
+    const rect = target.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    target.style.setProperty('--mouse-x', `${x}px`);
+    target.style.setProperty('--mouse-y', `${y}px`);
+  }
+
+  openCaseStudy(item: EnterpriseCaseStudy): void {
+    this.selectedCaseStudy.set(item);
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeCaseStudy(): void {
+    this.selectedCaseStudy.set(null);
+    document.body.style.overflow = '';
+  }
+
   setFilter(filter: ProjectFilter): void {
     this.activeFilter.set(filter);
+  }
+
+  setSkillTab(tab: SkillFilter): void {
+    this.activeSkillTab.set(tab);
   }
 
   toggleMobileMenu(): void {

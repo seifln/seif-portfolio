@@ -1,45 +1,34 @@
 <div #portfolioRoot class="relative min-h-screen flex flex-col">
-  <!-- Top Scroll Progress Hairline -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none">
+  <!-- Scroll Progress Glow Line -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none">
     <div
-      class="h-full bg-gradient-to-r from-accent via-accent-light to-emerald-400 transition-[width] duration-75"
+      class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-violet-500 transition-[width] duration-75"
       [style.width.%]="scrollProgress()"
     ></div>
   </div>
 
-  <!-- Floating Glass Navigation -->
-  <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
-    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <!-- Brand Monogram -->
-      <a
-        href="#hero"
-        class="group flex items-center gap-3 focus:outline-none"
-        aria-label="Seif Khaled Abdelsalam Home"
-      >
-        <span
-          class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-obsidian-800 to-obsidian-950 dark:from-[#1C1E26] dark:to-obsidian-950 text-white font-semibold text-xs tracking-tight border border-black/15 dark:border-white/15 shadow-sm group-hover:border-accent/60 transition-colors"
-        >
+  <!-- Floating Pill Glass Navigation -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none">
+    <nav class="pointer-events-auto max-w-5xl mx-auto h-14 px-3 sm:px-4 rounded-2xl glass-nav flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#hero" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-obsidian-950 text-white font-semibold text-xs tracking-tight shadow-sm group-hover:scale-105 transition-transform">
           {{ profile.monogram }}
         </span>
-        <div class="hidden sm:flex flex-col leading-tight">
-          <span class="text-sm font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-            {{ profile.shortName }}
-          </span>
-          <span class="text-[11px] font-mono text-[#6E6E73] dark:text-[#8A8F98]">
-            .NET · SQL · Angular
-          </span>
-        </div>
+        <span class="hidden sm:inline text-sm font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
+          {{ profile.shortName }}
+        </span>
       </a>
 
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-1 rounded-full p-1 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06]">
+      <!-- Center Nav Pills -->
+      <div class="hidden md:flex items-center gap-0.5">
         @for (item of navItems; track item.id) {
           <a
             [href]="'#' + item.id"
-            class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200"
             [ngClass]="
               activeSection() === item.id
-                ? 'bg-white dark:bg-white/[0.11] text-[#1D1D1F] dark:text-white shadow-sm'
+                ? 'bg-black/[0.07] dark:bg-white/[0.11] text-[#1D1D1F] dark:text-white'
                 : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white'
             "
           >
@@ -48,15 +37,14 @@
         }
       </div>
 
-      <!-- Actions -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-2">
-        <!-- Theme Toggle -->
         <button
           type="button"
           (click)="themeService.toggle()"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-black/20 dark:hover:border-white/25 transition-colors"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.03] dark:bg-white/[0.05] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-indigo-500/40 transition-colors"
           [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-          title="Toggle Dark / Light Mode"
+          title="Toggle Theme"
         >
           @if (themeService.theme() === 'dark') {
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -74,20 +62,19 @@
           [href]="profile.cvUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-xs font-medium bg-[#1D1D1F] text-white dark:bg-[#F7F8F8] dark:text-[#08090A] hover:opacity-90 transition-opacity"
+          class="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-xl text-xs font-medium bg-[#1D1D1F] text-white dark:bg-white dark:text-[#08090A] hover:opacity-90 transition-opacity"
         >
           <span>Resume</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 17L17 7M7 7h10v10"></path>
           </svg>
         </a>
 
-        <!-- Mobile Menu Button -->
         <button
           type="button"
           (click)="toggleMobileMenu()"
-          class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04]"
-          aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1]"
+          aria-label="Toggle Menu"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             @if (mobileMenuOpen()) {
@@ -100,14 +87,13 @@
       </div>
     </nav>
 
-    <!-- Mobile Dropdown -->
     @if (mobileMenuOpen()) {
-      <div class="md:hidden border-t border-black/[0.06] dark:border-white/[0.07] bg-alabaster-50/95 dark:bg-obsidian-950/95 backdrop-blur-xl px-5 py-4 space-y-1">
+      <div class="pointer-events-auto md:hidden mt-2 max-w-5xl mx-auto rounded-2xl glass-nav p-3 space-y-1">
         @for (item of navItems; track item.id) {
           <a
             [href]="'#' + item.id"
             (click)="closeMobileMenu()"
-            class="block px-3 py-2.5 rounded-xl text-sm font-medium text-[#1D1D1F] dark:text-[#F7F8F8] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+            class="block px-3.5 py-2 rounded-xl text-sm font-medium text-[#1D1D1F] dark:text-[#F7F8F8] hover:bg-black/[0.05] dark:hover:bg-white/[0.06]"
           >
             {{ item.label }}
           </a>
@@ -117,7 +103,7 @@
           target="_blank"
           rel="noopener noreferrer"
           (click)="closeMobileMenu()"
-          class="mt-2 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-medium bg-[#1D1D1F] text-white dark:bg-[#F7F8F8] dark:text-[#08090A]"
+          class="mt-1 flex items-center justify-center w-full py-2.5 rounded-xl text-sm font-medium bg-[#1D1D1F] text-white dark:bg-white dark:text-[#08090A]"
         >
           Download Resume (PDF)
         </a>
@@ -126,63 +112,45 @@
   </header>
 
   <main class="flex-1">
-    <!-- HERO SECTION -->
-    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
-      <!-- Ambient Background -->
-      <div class="absolute inset-0 hero-spotlight pointer-events-none"></div>
-      <div
-        class="absolute inset-0 bg-dot-grid opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)] pointer-events-none"
-      ></div>
+    <!-- HERO SECTION (Asymmetric Visual-First Split) -->
+    <section id="hero" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+      <!-- Ambient Floating Aurora Orbs -->
+      <div class="aurora-orb-1 absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-indigo-500/20 dark:bg-indigo-500/20 blur-[110px] pointer-events-none"></div>
+      <div class="aurora-orb-2 absolute top-16 right-1/6 h-[360px] w-[360px] rounded-full bg-cyan-400/15 dark:bg-cyan-500/15 blur-[110px] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-dot-grid opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)] pointer-events-none"></div>
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Status Pill -->
-        <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.09] text-[#424245] dark:text-[#B4B8C0] mb-8">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span>{{ profile.location }} · Microsoft Certified Azure DBA Associate</span>
-        </div>
-
-        <!-- Monogram + Heading -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-          <div class="max-w-3xl">
-            <div class="hero-stagger flex items-center gap-4 mb-5">
-              <div
-                class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#232634] via-obsidian-900 to-obsidian-950 text-white font-semibold text-xl sm:text-2xl tracking-tight border border-black/15 dark:border-white/15 shadow-glow-accent"
-              >
-                {{ profile.monogram }}
-              </div>
-              <div>
-                <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-                  {{ profile.role }}
-                </p>
-                <p class="text-xs text-[#6E6E73] dark:text-[#8A8F98] mt-0.5">
-                  BIS Graduate · GPA 3.5 / 4.0 (Excellent)
-                </p>
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Punchy Editorial Pitch -->
+          <div class="lg:col-span-7">
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/85 dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-[#424245] dark:text-[#C4C8D0] shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>{{ profile.role }} · Azure Certified DBA · {{ profile.location }}</span>
             </div>
 
-            <h1
-              class="hero-stagger text-4xl sm:text-6xl lg:text-[4.1rem] font-semibold tracking-tightest leading-[1.05] text-[#1D1D1F] dark:text-[#F7F8F8]"
-            >
-              {{ profile.name }}
+            <h1 class="hero-stagger mt-6 text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tightest leading-[1.06] text-[#1D1D1F] dark:text-[#F7F8F8]">
+              {{ profile.headlineTop }}
+              <span class="block text-gradient-hero mt-1">
+                {{ profile.headlineGradient }}
+              </span>
             </h1>
 
-            <p
-              class="hero-stagger mt-6 text-lg sm:text-xl leading-relaxed text-[#515154] dark:text-[#9CA1AA] max-w-2xl font-normal"
-            >
+            <p class="hero-stagger mt-5 text-base sm:text-lg leading-relaxed text-[#515154] dark:text-[#9CA1AA] max-w-xl">
+              I’m <span class="font-medium text-[#1D1D1F] dark:text-white">{{ profile.name }}</span> —
               {{ profile.tagline }}
             </p>
 
-            <!-- Primary & Secondary CTAs -->
-            <div class="hero-stagger mt-9 flex flex-wrap items-center gap-3">
+            <!-- Action Cluster -->
+            <div class="hero-stagger mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#work"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-[#1D1D1F] text-white dark:bg-[#F7F8F8] dark:text-[#08090A] hover:opacity-90 transition-all shadow-sm"
+                class="group inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all"
               >
-                <span>Explore Enterprise Work</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <span>Explore Live Systems</span>
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7"></path>
                 </svg>
               </a>
@@ -191,22 +159,21 @@
                 [href]="profile.cvUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-white dark:bg-white/[0.05] border border-black/[0.1] dark:border-white/[0.12] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-black/25 dark:hover:border-white/25 transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-white/90 dark:bg-white/[0.06] border border-black/[0.1] dark:border-white/[0.12] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-indigo-500/40 transition-colors"
               >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
                 </svg>
-                <span>Download CV</span>
+                <span>CV</span>
               </a>
 
-              <!-- Social Icon Strip -->
-              <div class="flex items-center gap-2 sm:ml-2">
+              <div class="flex items-center gap-2">
                 <a
                   [href]="profile.githubUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-black/20 dark:hover:border-white/25 transition-colors"
-                  aria-label="GitHub Profile"
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-indigo-500/40 transition-colors"
+                  aria-label="GitHub"
                   title="GitHub (@seifln)"
                 >
                   <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
@@ -217,9 +184,9 @@
                   [href]="profile.linkedinUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-black/20 dark:hover:border-white/25 transition-colors"
-                  aria-label="LinkedIn Profile"
-                  title="LinkedIn"
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-indigo-500/40 transition-colors"
+                  aria-label="LinkedIn"
+                  title="LinkedIn (seif-khaled-dev)"
                 >
                   <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
@@ -228,11 +195,10 @@
                 <button
                   type="button"
                   (click)="copyEmail()"
-                  class="inline-flex h-11 px-3.5 items-center gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-xs font-mono text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-black/20 dark:hover:border-white/25 transition-colors"
-                  title="Copy email address"
+                  class="inline-flex h-11 px-3.5 items-center rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-xs font-mono text-[#424245] dark:text-[#B4B8C0] hover:text-[#1D1D1F] dark:hover:text-white hover:border-indigo-500/40 transition-colors"
                 >
                   @if (emailCopied()) {
-                    <span class="text-emerald-600 dark:text-emerald-400">Copied!</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">✓ Copied</span>
                   } @else {
                     <span>Copy Email</span>
                   }
@@ -240,21 +206,137 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Impact Metrics Strip -->
-        <div class="hero-stagger mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          @for (metric of metrics; track metric.label) {
-            <div class="surface-card p-5 flex flex-col justify-between">
-              <div class="text-2xl sm:text-3xl font-semibold tracking-tight font-mono text-[#1D1D1F] dark:text-[#F7F8F8]">
-                {{ metric.value }}
+          <!-- Right: Live Engineering Telemetry Console Visual -->
+          <div class="lg:col-span-5 hero-console">
+            <div
+              (mousemove)="onCardMouseMove($event)"
+              class="spotlight-card p-5 sm:p-6 bg-[#0C0E14] dark:bg-[#0D0F16] text-[#F7F8F8] border-white/[0.1]"
+            >
+              <!-- Window Chrome -->
+              <div class="relative z-10 flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  <span class="ml-2 text-[11px] font-mono text-[#8A8F98]">seif.systems.telemetry</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  PROD
+                </span>
               </div>
-              <div class="mt-3">
-                <div class="text-sm font-medium text-[#1D1D1F] dark:text-[#F7F8F8]">
+
+              <!-- Live Metric Bars -->
+              <div class="relative z-10 mt-5 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-[#C4C8D0]">SQL MIS Query Optimization</span>
+                    <span class="text-emerald-400 font-semibold">-52% latency</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+                    <div class="telemetry-fill h-full w-[88%] rounded-full bg-gradient-to-r from-emerald-500 to-teal-300"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-[#C4C8D0]">WhatsApp MIS Auto-Dispatch</span>
+                    <span class="text-cyan-400 font-semibold">45m → 1.8m</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+                    <div class="telemetry-fill h-full w-[96%] rounded-full bg-gradient-to-r from-cyan-500 to-indigo-400"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-[#C4C8D0]">Anti-Spoofing GPS Shield</span>
+                    <span class="text-indigo-300 font-semibold">7/7 signals</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+                    <div class="telemetry-fill h-full w-[100%] rounded-full bg-gradient-to-r from-indigo-500 to-violet-400"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-[#C4C8D0]">Banking Audit Integrity</span>
+                    <span class="text-violet-300 font-semibold">20+ portfolios</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+                    <div class="telemetry-fill h-full w-[92%] rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-400"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Architecture Footer Readout -->
+              <div class="relative z-10 mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-white/[0.04] py-2 px-1.5">
+                  <div class="text-xs font-mono font-semibold text-white">.NET 8+</div>
+                  <div class="text-[10px] text-[#8A8F98]">Core API</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] py-2 px-1.5">
+                  <div class="text-xs font-mono font-semibold text-white">Azure DBA</div>
+                  <div class="text-[10px] text-[#8A8F98]">Certified</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] py-2 px-1.5">
+                  <div class="text-xs font-mono font-semibold text-white">Angular 22</div>
+                  <div class="text-[10px] text-[#8A8F98]">Zoneless</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE TECH MARQUEE -->
+    <section class="py-5 border-y border-black/[0.06] dark:border-white/[0.06] bg-white/50 dark:bg-white/[0.015] overflow-hidden">
+      <div class="marquee-wrapper relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div class="marquee-track flex items-center gap-4">
+          @for (item of marqueeItems; track 'a-' + item) {
+            <span class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono bg-white dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] text-[#424245] dark:text-[#C4C8D0] whitespace-nowrap">
+              <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span>
+              {{ item }}
+            </span>
+          }
+          @for (item of marqueeItems; track 'b-' + item) {
+            <span class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono bg-white dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] text-[#424245] dark:text-[#C4C8D0] whitespace-nowrap">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+              {{ item }}
+            </span>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED KPI COUNTERS -->
+    <section class="metrics-strip py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          @for (metric of metrics; track metric.label; let idx = $index) {
+            <div
+              (mousemove)="onCardMouseMove($event)"
+              class="spotlight-card p-5 sm:p-6"
+            >
+              <div class="relative z-10">
+                <div
+                  class="text-3xl sm:text-4xl font-semibold font-mono tracking-tight"
+                  [ngClass]="{
+                    'text-emerald-600 dark:text-emerald-400': metric.accent === 'emerald',
+                    'text-indigo-600 dark:text-indigo-400': metric.accent === 'indigo',
+                    'text-cyan-600 dark:text-cyan-400': metric.accent === 'cyan',
+                    'text-violet-600 dark:text-violet-400': metric.accent === 'violet'
+                  }"
+                >
+                  {{ animatedCounts()[idx] }}{{ metric.suffix }}
+                </div>
+                <div class="mt-2 text-sm font-semibold text-[#1D1D1F] dark:text-[#F7F8F8]">
                   {{ metric.label }}
                 </div>
-                <div class="text-xs text-[#6E6E73] dark:text-[#8A8F98] mt-1 leading-relaxed">
-                  {{ metric.detail }}
+                <div class="mt-0.5 text-xs text-[#6E6E73] dark:text-[#8A8F98]">
+                  {{ metric.sublabel }}
                 </div>
               </div>
             </div>
@@ -263,123 +345,211 @@
       </div>
     </section>
 
-    <!-- ENTERPRISE WORK & CASE STUDIES -->
-    <section id="work" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <!-- ENTERPRISE BENTO GRID (VISUAL-FIRST + CLICK TO INSPECT) -->
+    <section id="work" class="py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="gsap-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-              01 · Production Engineering
+            <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+              Production Architecture
             </p>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
-              Enterprise Systems &amp; Impact
+            <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
+              Systems Built in Production
             </h2>
-            <p class="mt-3 text-base text-[#515154] dark:text-[#8A8F98] max-w-2xl">
-              Real-world financial, security, and reporting architectures engineered at
-              <a
-                [href]="profile.currentCompany.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="underline decoration-black/25 dark:decoration-white/25 underline-offset-4 hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
-              >
-                {{ profile.currentCompany.name }}
-              </a>
-              ({{ profile.currentCompany.period }}).
-            </p>
           </div>
-          <span class="inline-flex items-center self-start md:self-auto px-3 py-1.5 rounded-full text-xs font-mono bg-accent/10 text-accent dark:text-accent-light border border-accent/20">
-            6 Enterprise Modules
-          </span>
+          <p class="text-xs font-mono text-[#6E6E73] dark:text-[#8A8F98]">
+            Click any card to inspect deep architecture →
+          </p>
         </div>
 
-        <!-- Bento Grid of Case Studies -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Asymmetric 12-Col Visual Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           @for (item of caseStudies; track item.id) {
-            <article class="gsap-reveal surface-card surface-card-hover p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <article
+              (mousemove)="onCardMouseMove($event)"
+              (click)="openCaseStudy(item)"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="openCaseStudy(item)"
+              class="gsap-reveal spotlight-card cursor-pointer p-6 sm:p-7 flex flex-col justify-between group"
+              [ngClass]="item.span === 'wide' ? 'lg:col-span-7' : 'lg:col-span-5'"
+            >
+              <div class="relative z-10">
+                <!-- Header Row -->
+                <div class="flex items-center justify-between gap-3 mb-5">
                   <span class="text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98]">
                     {{ item.category }}
                   </span>
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
                     {{ item.metricBadge }}
                   </span>
                 </div>
 
-                <h3 class="text-xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
+                <!-- Bespoke Visual Widget (Show, Don't Just Tell!) -->
+                @switch (item.visualType) {
+                  @case ('sql-whatsapp') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] space-y-3">
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between text-[11px] font-mono">
+                          <span class="text-[#6E6E73] dark:text-[#8A8F98]">Before (Manual + Unindexed SP)</span>
+                          <span class="text-rose-500 dark:text-rose-400">45+ min / Heavy Lock</span>
+                        </div>
+                        <div class="h-2.5 rounded-full bg-black/[0.06] dark:bg-white/[0.07] overflow-hidden">
+                          <div class="sql-bar-grow h-full w-[94%] rounded-full bg-rose-500/70"></div>
+                        </div>
+                      </div>
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between text-[11px] font-mono">
+                          <span class="text-[#1D1D1F] dark:text-white font-medium">After (Tuned Plans + Baileys Bot)</span>
+                          <span class="text-emerald-600 dark:text-emerald-400 font-semibold">&lt;2 min · 50%+ Faster</span>
+                        </div>
+                        <div class="h-2.5 rounded-full bg-black/[0.06] dark:bg-white/[0.07] overflow-hidden">
+                          <div class="sql-bar-grow h-full w-[26%] rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400"></div>
+                        </div>
+                      </div>
+                      <div class="pt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-[#6E6E73] dark:text-[#9CA1AA]">
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/[0.06]">SQL Server</span>
+                        <span>→</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/[0.06]">Bulk PDF/ZIP</span>
+                        <span>→</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">24+ Bank Groups</span>
+                      </div>
+                    </div>
+                  }
+
+                  @case ('gps-radar') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] flex items-center gap-4">
+                      <div class="relative h-20 w-20 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                          <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" class="text-cyan-500/20" stroke-width="1.5"/>
+                          <circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" class="text-cyan-500/25" stroke-width="1.5"/>
+                          <circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" class="text-cyan-500/35" stroke-width="1.5"/>
+                          <g class="radar-sweep">
+                            <path d="M50 50 L50 6 A44 44 0 0 1 88 28 Z" fill="rgba(6, 182, 212, 0.28)"/>
+                            <line x1="50" y1="50" x2="50" y2="6" stroke="#22d3ee" stroke-width="2"/>
+                          </g>
+                          <circle cx="50" cy="50" r="3.5" fill="#22d3ee"/>
+                          <circle cx="71" cy="34" r="3.5" fill="#f43f5e"/>
+                        </svg>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        @for (sig of gpsSignals; track sig) {
+                          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                            {{ sig }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  }
+
+                  @case ('zero-trust') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+                      <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
+                        <div class="rounded-xl p-2.5 bg-white dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.07]">
+                          <div class="text-indigo-500 font-semibold">01 · IP/LAN</div>
+                          <div class="text-[#6E6E73] dark:text-[#8A8F98] mt-0.5">10+ Subnets</div>
+                        </div>
+                        <div class="rounded-xl p-2.5 bg-white dark:bg-white/[0.05] border border-black/[0.05] dark:border-white/[0.07]">
+                          <div class="text-violet-500 font-semibold">02 · Vault</div>
+                          <div class="text-[#6E6E73] dark:text-[#8A8F98] mt-0.5">Fingerprint</div>
+                        </div>
+                        <div class="rounded-xl p-2.5 bg-emerald-500/10 border border-emerald-500/25">
+                          <div class="text-emerald-600 dark:text-emerald-400 font-semibold">03 · Gate</div>
+                          <div class="text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">Approve/Block</div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+
+                  @case ('ledger') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25">Debt Aging</span>
+                        <span class="text-[#8A8F98]">→</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.06]">PTP &amp; Settlements</span>
+                        <span class="text-[#8A8F98]">→</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">ACID Commit</span>
+                      </div>
+                      <div class="flex items-end gap-1 h-9 shrink-0">
+                        <span class="wave-bar w-1.5 h-4 rounded-full bg-violet-500/70" style="animation-delay: 0s"></span>
+                        <span class="wave-bar w-1.5 h-7 rounded-full bg-indigo-500/80" style="animation-delay: 0.2s"></span>
+                        <span class="wave-bar w-1.5 h-5 rounded-full bg-cyan-400/80" style="animation-delay: 0.4s"></span>
+                        <span class="wave-bar w-1.5 h-9 rounded-full bg-emerald-400/90" style="animation-delay: 0.6s"></span>
+                        <span class="wave-bar w-1.5 h-6 rounded-full bg-violet-400/80" style="animation-delay: 0.8s"></span>
+                      </div>
+                    </div>
+                  }
+
+                  @case ('kpi-chart') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]">
+                      <svg viewBox="0 0 260 66" class="w-full h-16 overflow-visible">
+                        <defs>
+                          <linearGradient id="kpiGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 54 Q 35 48, 60 38 T 120 30 T 185 18 T 260 8 L 260 66 L 0 66 Z" fill="url(#kpiGrad)"/>
+                        <path d="M0 54 Q 35 48, 60 38 T 120 30 T 185 18 T 260 8" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="260" cy="8" r="4" fill="#fbbf24"/>
+                      </svg>
+                    </div>
+                  }
+
+                  @case ('ai-hr') {
+                    <div class="mb-6 rounded-2xl p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                      <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/20">PII Masking</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Hybrid ML/LLM</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.06]">MIS Copilot</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.06]">ZKAccess Biometrics</span>
+                    </div>
+                  }
+                }
+
+                <h3 class="text-xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8] group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
                   {{ item.title }}
                 </h3>
-
-                <p class="mt-3 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
-                  {{ item.summary }}
+                <p class="mt-2 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
+                  {{ item.shortHook }}
                 </p>
-
-                <ul class="mt-4 space-y-2">
-                  @for (point of item.highlights; track point) {
-                    <li class="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-[#424245] dark:text-[#B4B8C0]">
-                      <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"></span>
-                      <span>{{ point }}</span>
-                    </li>
-                  }
-                </ul>
               </div>
 
-              <div class="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex flex-wrap gap-1.5">
-                @for (tech of item.stack; track tech) {
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/[0.05] text-[#424245] dark:text-[#B4B8C0]">
-                    {{ tech }}
-                  </span>
-                }
+              <!-- Footer Row -->
+              <div class="relative z-10 mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  @for (tag of item.tags.slice(0, 3); track tag) {
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/[0.05] text-[#424245] dark:text-[#B4B8C0]">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span>Inspect</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                  </svg>
+                </span>
               </div>
             </article>
           }
         </div>
-
-        <!-- Applied AI Architecture Callout -->
-        <div class="gsap-reveal mt-6 surface-card p-6 sm:p-8 relative overflow-hidden border-accent/25 dark:border-accent/30">
-          <div class="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
-          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-2xl">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-accent/15 text-accent dark:text-accent-light border border-accent/25">
-                {{ aiHighlight.badge }}
-              </span>
-              <h3 class="mt-3 text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-                {{ aiHighlight.title }}
-              </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
-                {{ aiHighlight.description }}
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">
-              @for (pillar of aiHighlight.pillars; track pillar) {
-                <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-white/90 dark:bg-white/[0.06] border border-black/[0.07] dark:border-white/[0.1] text-[#1D1D1F] dark:text-[#E5E7EB]">
-                  {{ pillar }}
-                </span>
-              }
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- SELECTED OPEN-SOURCE & FULL-STACK PROJECTS -->
-    <section id="projects" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <!-- VISUAL PROJECT SHOWCASE -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="gsap-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
           <div>
-            <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-              02 · Selected Builds
+            <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+              Selected Builds
             </p>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
+            <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
               Featured Projects
             </h2>
-            <p class="mt-3 text-base text-[#515154] dark:text-[#8A8F98] max-w-xl">
-              Production-structured backend APIs, Angular 19 storefronts, and full-stack platforms with public source code and live demos.
-            </p>
           </div>
 
-          <!-- Linear-style Segmented Filter -->
-          <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] self-start">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] self-start">
             @for (f of projectFilters; track f.id) {
               <button
                 type="button"
@@ -387,7 +557,7 @@
                 class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all"
                 [ngClass]="
                   activeFilter() === f.id
-                    ? 'bg-white dark:bg-white/[0.12] text-[#1D1D1F] dark:text-white shadow-sm'
+                    ? 'bg-white dark:bg-white/[0.13] text-[#1D1D1F] dark:text-white shadow-sm'
                     : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white'
                 "
               >
@@ -397,76 +567,127 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           @for (project of filteredProjects(); track project.id) {
-            <article class="gsap-reveal surface-card surface-card-hover p-6 sm:p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <p class="text-xs font-mono text-accent dark:text-accent-light">
-                      {{ project.subtitle }}
-                    </p>
-                    <h3 class="mt-1.5 text-xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-                      {{ project.title }}
-                    </h3>
-                  </div>
+            <article
+              (mousemove)="onCardMouseMove($event)"
+              class="gsap-reveal spotlight-card flex flex-col justify-between group"
+            >
+              <!-- Stylized App/API Preview Header -->
+              <div class="relative z-10 p-5 pb-4 bg-gradient-to-br border-b border-black/[0.06] dark:border-white/[0.06]" [ngClass]="project.gradient">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-[11px] font-mono font-medium text-[#424245] dark:text-[#C4C8D0]">
+                    {{ project.subtitle }}
+                  </span>
                   @if (project.liveUrl) {
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0">
-                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                      Live
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                      Live Demo
+                    </span>
+                  } @else {
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-black/[0.06] dark:bg-white/[0.08] text-[#424245] dark:text-[#C4C8D0]">
+                      Open Source
                     </span>
                   }
                 </div>
 
-                <p class="mt-3 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
-                  {{ project.description }}
-                </p>
-
-                <ul class="mt-4 space-y-1.5">
-                  @for (h of project.highlights; track h) {
-                    <li class="flex items-start gap-2 text-xs leading-relaxed text-[#424245] dark:text-[#B4B8C0]">
-                      <span class="mt-1.5 h-1 w-1 rounded-full bg-[#8A8F98] shrink-0"></span>
-                      <span>{{ h }}</span>
-                    </li>
+                <!-- Mini Visual Wireframe Preview per Project -->
+                @switch (project.previewType) {
+                  @case ('mvc-gym') {
+                    <div class="rounded-xl bg-[#0D0F16]/90 text-white p-3.5 font-mono text-[11px] space-y-1.5 border border-white/10">
+                      <div class="flex items-center justify-between text-indigo-300">
+                        <span>Repository + UnitOfWork</span>
+                        <span class="text-emerald-400">JWT RBAC</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px] text-center">
+                        <div class="rounded bg-white/10 py-1">Members</div>
+                        <div class="rounded bg-white/10 py-1">Classes</div>
+                        <div class="rounded bg-white/10 py-1">Payments</div>
+                      </div>
+                    </div>
                   }
-                </ul>
+                  @case ('api-ecommerce') {
+                    <div class="rounded-xl bg-[#0D0F16]/90 text-white p-3.5 font-mono text-[11px] space-y-1.5 border border-white/10">
+                      <div class="flex items-center gap-2"><span class="text-emerald-400">GET</span><span class="text-white/80">/api/v1/products</span></div>
+                      <div class="flex items-center gap-2"><span class="text-cyan-400">POST</span><span class="text-white/80">/api/v1/orders/checkout</span><span class="ml-auto text-[10px] text-cyan-300">Docker</span></div>
+                    </div>
+                  }
+                  @case ('angular-store') {
+                    <div class="rounded-xl bg-[#0D0F16]/90 text-white p-3.5 font-mono text-[11px] border border-white/10">
+                      <div class="flex items-center justify-between mb-2 text-[10px] text-emerald-300">
+                        <span>FreshCart Storefront</span>
+                        <span>Cart State · Live Filter</span>
+                      </div>
+                      <div class="grid grid-cols-4 gap-1.5">
+                        <div class="h-6 rounded bg-emerald-500/25 border border-emerald-400/30"></div>
+                        <div class="h-6 rounded bg-white/10"></div>
+                        <div class="h-6 rounded bg-white/10"></div>
+                        <div class="h-6 rounded bg-white/10"></div>
+                      </div>
+                    </div>
+                  }
+                  @case ('booking-studio') {
+                    <div class="rounded-xl bg-[#0D0F16]/90 text-white p-3.5 font-mono text-[11px] border border-white/10">
+                      <div class="flex items-center justify-between mb-2 text-[10px] text-fuchsia-300">
+                        <span>4-Role Booking Engine</span>
+                        <span>Promos · Auto Email</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 text-[10px]">
+                        <span class="px-2 py-0.5 rounded bg-fuchsia-500/25">Admin</span>
+                        <span class="px-2 py-0.5 rounded bg-white/10">Instructor</span>
+                        <span class="px-2 py-0.5 rounded bg-white/10">Staff</span>
+                        <span class="px-2 py-0.5 rounded bg-white/10">Client</span>
+                      </div>
+                    </div>
+                  }
+                }
               </div>
 
-              <div class="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06]">
-                <div class="flex flex-wrap gap-1.5 mb-5">
-                  @for (tech of project.stack; track tech) {
-                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/[0.05] text-[#424245] dark:text-[#B4B8C0]">
-                      {{ tech }}
-                    </span>
-                  }
+              <!-- Card Body -->
+              <div class="relative z-10 p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
+                    {{ project.title }}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
+                    {{ project.hook }}
+                  </p>
                 </div>
 
-                <div class="flex items-center gap-3">
-                  <a
-                    [href]="project.githubUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-black/[0.05] dark:bg-white/[0.07] text-[#1D1D1F] dark:text-[#F7F8F8] hover:bg-black/[0.09] dark:hover:bg-white/[0.13] transition-colors"
-                  >
-                    <span>Source Code</span>
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 17L17 7M7 7h10v10"></path>
-                    </svg>
-                  </a>
-
-                  @if (project.liveUrl) {
+                <div class="mt-5 pt-4 border-t border-black/[0.06] dark:border-white/[0.06]">
+                  <div class="flex flex-wrap gap-1.5 mb-4">
+                    @for (tech of project.stack; track tech) {
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/[0.04] dark:bg-white/[0.05] text-[#424245] dark:text-[#B4B8C0]">
+                        {{ tech }}
+                      </span>
+                    }
+                  </div>
+                  <div class="flex items-center gap-2.5">
                     <a
-                      [href]="project.liveUrl"
+                      [href]="project.githubUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#1D1D1F] text-white dark:bg-[#F7F8F8] dark:text-[#08090A] hover:opacity-90 transition-opacity"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-black/[0.05] dark:bg-white/[0.07] text-[#1D1D1F] dark:text-[#F7F8F8] hover:bg-black/[0.1] dark:hover:bg-white/[0.14] transition-colors"
                     >
-                      <span>Live Demo</span>
+                      <span>GitHub</span>
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7 17L17 7M7 7h10v10"></path>
                       </svg>
                     </a>
-                  }
+                    @if (project.liveUrl) {
+                      <a
+                        [href]="project.liveUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-[#1D1D1F] text-white dark:bg-white dark:text-[#08090A] hover:opacity-90 transition-opacity"
+                      >
+                        <span>Live Demo</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M7 17L17 7M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                    }
+                  </div>
                 </div>
               </div>
             </article>
@@ -475,193 +696,184 @@
       </div>
     </section>
 
-    <!-- CAREER & EDUCATION JOURNEY -->
-    <section id="journey" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
-      <div class="max-w-4xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal mb-14">
-          <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-            03 · Trajectory
-          </p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
-            Career &amp; Academic Journey
-          </h2>
-        </div>
-
-        <div class="timeline-container relative pl-7 sm:pl-9 space-y-8">
-          <!-- Track + GSAP Animated Line -->
-          <div class="absolute left-[7px] top-2 bottom-2 w-px bg-black/[0.09] dark:bg-white/[0.09]"></div>
-          <div class="timeline-progress absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent-light to-emerald-400"></div>
-
-          @for (item of journey; track item.role + item.period) {
-            <div class="gsap-reveal relative">
-              <!-- Timeline Node -->
-              <span
-                class="absolute -left-[27px] sm:-left-[35px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-alabaster-50 dark:border-obsidian-950"
-                [ngClass]="item.type === 'work' ? 'bg-accent' : item.type === 'education' ? 'bg-emerald-500' : 'bg-[#8A8F98]'"
-              ></span>
-
-              <div class="surface-card p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span class="text-xs font-mono text-[#6E6E73] dark:text-[#8A8F98]">
-                    {{ item.period }}
-                  </span>
-                  @if (item.badge) {
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-accent/10 text-accent dark:text-accent-light border border-accent/20">
-                      {{ item.badge }}
-                    </span>
-                  }
-                </div>
-
-                <h3 class="text-lg font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-                  {{ item.role }}
-                </h3>
-
-                <p class="text-sm font-medium text-[#424245] dark:text-[#B4B8C0] mt-0.5">
-                  @if (item.organizationUrl) {
-                    <a
-                      [href]="item.organizationUrl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline underline-offset-4"
-                    >
-                      {{ item.organization }}
-                    </a>
-                  } @else {
-                    <span>{{ item.organization }}</span>
-                  }
-                  @if (item.location) {
-                    <span class="text-[#86868B] dark:text-[#6B707A]"> · {{ item.location }}</span>
-                  }
-                </p>
-
-                <p class="mt-3 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
-                  {{ item.summary }}
-                </p>
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS & ARCHITECTURE MATRIX -->
-    <section id="stack" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <!-- INTERACTIVE TECH STACK EXPLORER -->
+    <section id="stack" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal mb-12">
-          <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-            04 · Technical Stack
-          </p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
-            Architecture &amp; Capabilities
-          </h2>
-          <p class="mt-3 text-base text-[#515154] dark:text-[#8A8F98] max-w-2xl">
-            End-to-end ownership from SQL Server execution plans and .NET APIs to reactive Angular 19 interfaces and AI-assisted delivery.
-          </p>
+        <div class="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+              Tech Ecosystem
+            </p>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
+              Tools &amp; Architecture
+            </h2>
+          </div>
+
+          <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] self-start">
+            @for (tab of skillFilters; track tab.id) {
+              <button
+                type="button"
+                (click)="setSkillTab(tab.id)"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
+                [ngClass]="
+                  activeSkillTab() === tab.id
+                    ? 'bg-white dark:bg-white/[0.13] text-[#1D1D1F] dark:text-white shadow-sm'
+                    : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white'
+                "
+              >
+                {{ tab.label }}
+              </button>
+            }
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          @for (group of skillGroups; track group.title) {
-            <div class="gsap-reveal surface-card p-6">
-              <p class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-light">
-                {{ group.subtitle }}
-              </p>
-              <h3 class="mt-1.5 text-base font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-                {{ group.title }}
-              </h3>
-              <div class="mt-5 flex flex-wrap gap-1.5">
-                @for (skill of group.items; track skill) {
-                  <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-black/[0.04] dark:bg-white/[0.05] text-[#424245] dark:text-[#C4C8D0] border border-black/[0.04] dark:border-white/[0.05]">
-                    {{ skill }}
-                  </span>
-                }
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS & CREDENTIALS -->
-    <section id="credentials" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal mb-12">
-          <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-            05 · Credentials
-          </p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
-            Certifications &amp; Training
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          @for (cert of certifications; track cert.title) {
-            <div
-              class="gsap-reveal surface-card surface-card-hover p-6 flex flex-col justify-between"
-              [ngClass]="cert.featured ? 'border-accent/30 dark:border-accent/40' : ''"
+        <div class="gsap-reveal flex flex-wrap gap-2.5">
+          @for (skill of filteredSkills(); track skill.name) {
+            <span
+              class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-mono transition-all duration-200 hover:-translate-y-0.5"
+              [ngClass]="
+                skill.highlight
+                  ? 'bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 border border-indigo-500/25 font-medium'
+                  : 'bg-white/90 dark:bg-white/[0.04] text-[#424245] dark:text-[#C4C8D0] border border-black/[0.07] dark:border-white/[0.08]'
+              "
             >
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-accent/10 text-accent dark:text-accent-light border border-accent/20">
-                    {{ cert.badge }}
-                  </span>
-                  <span class="text-xs font-mono text-[#6E6E73] dark:text-[#8A8F98]">
-                    {{ cert.date }}
-                  </span>
-                </div>
-                <h3 class="text-lg font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
-                  {{ cert.title }}
-                </h3>
-                <p class="text-xs font-medium text-[#6E6E73] dark:text-[#8A8F98] mt-1">
-                  {{ cert.issuer }}
-                </p>
-                <p class="mt-3 text-sm leading-relaxed text-[#515154] dark:text-[#9CA1AA]">
-                  {{ cert.description }}
-                </p>
-              </div>
+              {{ skill.name }}
+            </span>
+          }
+        </div>
+      </div>
+    </section>
 
-              @if (cert.verifyUrl) {
-                <div class="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06]">
-                  <a
-                    [href]="cert.verifyUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium text-accent dark:text-accent-light hover:underline underline-offset-4"
-                  >
-                    <span>Verify Official Microsoft Credential</span>
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M7 17L17 7M7 7h10v10"></path>
-                    </svg>
-                  </a>
+    <!-- COMPACT JOURNEY + VERIFIED CREDENTIALS SPLIT -->
+    <section id="journey" class="py-16 sm:py-24 border-t border-black/[0.06] dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left: Glowing Timeline -->
+          <div class="lg:col-span-7">
+            <div class="gsap-reveal mb-8">
+              <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+                Trajectory
+              </p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
+                Experience &amp; Education
+              </h2>
+            </div>
+
+            <div class="timeline-container relative pl-7 space-y-5">
+              <div class="absolute left-[7px] top-2 bottom-2 w-px bg-black/[0.09] dark:bg-white/[0.09]"></div>
+              <div class="timeline-progress absolute left-[7px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-indigo-500 via-cyan-400 to-emerald-400"></div>
+
+              @for (item of journey; track item.role) {
+                <div class="gsap-reveal relative">
+                  <span
+                    class="absolute -left-[27px] top-5 h-3.5 w-3.5 rounded-full border-2 border-alabaster-50 dark:border-obsidian-950"
+                    [ngClass]="item.type === 'work' ? 'bg-indigo-500' : item.type === 'education' ? 'bg-emerald-500' : 'bg-cyan-400'"
+                  ></span>
+                  <div (mousemove)="onCardMouseMove($event)" class="spotlight-card p-5">
+                    <div class="relative z-10">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-mono text-[#6E6E73] dark:text-[#8A8F98]">{{ item.period }}</span>
+                        @if (item.badge) {
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                            {{ item.badge }}
+                          </span>
+                        }
+                      </div>
+                      <h3 class="text-base font-semibold text-[#1D1D1F] dark:text-[#F7F8F8]">{{ item.role }}</h3>
+                      <p class="text-xs font-medium text-[#6E6E73] dark:text-[#9CA1AA] mt-0.5">{{ item.organization }}</p>
+                      <p class="text-xs leading-relaxed text-[#515154] dark:text-[#8A8F98] mt-2">{{ item.hook }}</p>
+                    </div>
+                  </div>
                 </div>
               }
             </div>
-          }
+          </div>
+
+          <!-- Right: Featured Credentials -->
+          <div class="lg:col-span-5">
+            <div class="gsap-reveal mb-8">
+              <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+                Credentials
+              </p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
+                Verified Certifications
+              </h2>
+            </div>
+
+            <div class="space-y-4">
+              @for (cert of certifications; track cert.title) {
+                @if (cert.featured) {
+                  <div class="gsap-reveal cert-featured-border rounded-3xl">
+                    <div (mousemove)="onCardMouseMove($event)" class="spotlight-card !border-0 p-6">
+                      <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+                            {{ cert.badge }}
+                          </span>
+                          <span class="text-xs font-mono text-[#6E6E73] dark:text-[#8A8F98]">{{ cert.date }}</span>
+                        </div>
+                        <h3 class="text-lg font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
+                          {{ cert.title }}
+                        </h3>
+                        <p class="text-xs text-[#6E6E73] dark:text-[#8A8F98] mt-1">{{ cert.issuer }}</p>
+                        @if (cert.verifyUrl) {
+                          <a
+                            [href]="cert.verifyUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-4"
+                          >
+                            <span>Verify Official Microsoft Badge</span>
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M7 17L17 7M7 7h10v10"></path>
+                            </svg>
+                          </a>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                } @else {
+                  <div (mousemove)="onCardMouseMove($event)" class="gsap-reveal spotlight-card p-5">
+                    <div class="relative z-10 flex items-start justify-between gap-3">
+                      <div>
+                        <h3 class="text-sm font-semibold text-[#1D1D1F] dark:text-[#F7F8F8]">{{ cert.title }}</h3>
+                        <p class="text-xs text-[#6E6E73] dark:text-[#8A8F98] mt-1">{{ cert.issuer }}</p>
+                      </div>
+                      <span class="text-[11px] font-mono text-[#6E6E73] dark:text-[#8A8F98] shrink-0">{{ cert.date }}</span>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT CTA -->
-    <section id="contact" class="py-20 sm:py-28 border-t border-black/[0.06] dark:border-white/[0.06]">
+    <!-- AURORA CONTACT CTA -->
+    <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-4xl mx-auto px-5 sm:px-8">
-        <div class="gsap-reveal surface-card p-8 sm:p-12 text-center relative overflow-hidden">
-          <div class="absolute inset-0 hero-spotlight pointer-events-none opacity-80"></div>
-          <div class="relative">
-            <p class="text-xs font-mono uppercase tracking-[0.18em] text-accent dark:text-accent-light">
-              06 · Get in Touch
+        <div
+          (mousemove)="onCardMouseMove($event)"
+          class="gsap-reveal spotlight-card p-8 sm:p-12 text-center relative overflow-hidden"
+        >
+          <div class="aurora-orb-1 absolute -top-24 -left-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-[90px] pointer-events-none"></div>
+          <div class="aurora-orb-2 absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-cyan-500/15 blur-[90px] pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <p class="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+              Let’s Build Together
             </p>
             <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tighter text-[#1D1D1F] dark:text-[#F7F8F8]">
-              Let’s build something reliable &amp; fast.
+              Ready for your next high-impact system?
             </h2>
-            <p class="mt-4 text-base text-[#515154] dark:text-[#9CA1AA] max-w-xl mx-auto">
-              Whether you’re hiring for a .NET / Angular Full Stack role, optimizing a high-volume SQL Server platform, or exploring enterprise AI automation — my inbox is open.
-            </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 [href]="'mailto:' + profile.email"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-[#1D1D1F] text-white dark:bg-[#F7F8F8] dark:text-[#08090A] hover:opacity-90 transition-opacity"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25 hover:opacity-95 transition-opacity"
               >
-                <span>Email Seif</span>
+                <span>Start a Conversation</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7"></path>
                 </svg>
@@ -670,7 +882,7 @@
               <button
                 type="button"
                 (click)="copyEmail()"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-mono bg-white dark:bg-white/[0.05] border border-black/[0.1] dark:border-white/[0.12] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-black/25 dark:hover:border-white/25 transition-colors"
+                class="inline-flex items-center px-5 py-3 rounded-xl text-xs sm:text-sm font-mono bg-white/90 dark:bg-white/[0.06] border border-black/[0.1] dark:border-white/[0.12] text-[#1D1D1F] dark:text-[#F7F8F8] hover:border-indigo-500/40 transition-colors"
               >
                 @if (emailCopied()) {
                   <span class="text-emerald-600 dark:text-emerald-400">✓ Copied {{ profile.email }}</span>
@@ -681,18 +893,10 @@
             </div>
 
             <div class="mt-8 pt-6 border-t border-black/[0.06] dark:border-white/[0.07] flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-[#6E6E73] dark:text-[#8A8F98]">
-              <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">
-                github.com/{{ profile.githubHandle }}
-              </a>
-              <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">
-                LinkedIn
-              </a>
-              <a [href]="'tel:' + profile.phone" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">
-                {{ profile.phone }}
-              </a>
-              <a [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">
-                Download CV (PDF)
-              </a>
+              <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">GitHub</a>
+              <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">LinkedIn</a>
+              <a [href]="'tel:' + profile.phone" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">{{ profile.phone }}</a>
+              <a [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">Download CV</a>
             </div>
           </div>
         </div>
@@ -701,15 +905,83 @@
   </main>
 
   <!-- Minimalist Footer -->
-  <footer class="border-t border-black/[0.06] dark:border-white/[0.06] py-8">
+  <footer class="border-t border-black/[0.06] dark:border-white/[0.06] py-7">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#8A8F98]">
-      <div class="flex items-center gap-2.5">
-        <span class="font-mono font-semibold text-[#1D1D1F] dark:text-[#F7F8F8]">{{ profile.monogram }}</span>
-        <span>© {{ currentYear }} {{ profile.name }}</span>
-      </div>
-      <div class="font-mono text-[11px]">
-        Built with Angular 22 (Zoneless) · Tailwind CSS · GSAP
-      </div>
+      <span>© {{ currentYear }} {{ profile.name }}</span>
+      <span class="font-mono text-[11px]">Angular 22 (Zoneless) · Tailwind CSS · GSAP</span>
     </div>
   </footer>
+
+  <!-- GLASS ARCHITECTURE DEEP-DIVE MODAL (Keeps main page ultra-clean!) -->
+  @if (selectedCaseStudy(); as active) {
+    <div
+      (click)="closeCaseStudy()"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md"
+    >
+      <div
+        (click)="$event.stopPropagation()"
+        class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0E1016] border border-black/[0.1] dark:border-white/[0.12] p-6 sm:p-8 shadow-2xl"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+              {{ active.category }} · {{ active.metricBadge }}
+            </span>
+            <h3 class="mt-3 text-2xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F7F8F8]">
+              {{ active.title }}
+            </h3>
+          </div>
+          <button
+            type="button"
+            (click)="closeCaseStudy()"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-black/[0.05] dark:bg-white/[0.08] text-[#424245] dark:text-[#C4C8D0] hover:bg-black/[0.1] dark:hover:bg-white/[0.15] shrink-0"
+            aria-label="Close modal"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] mb-2">Challenge</h4>
+            <p class="text-sm leading-relaxed text-[#424245] dark:text-[#C4C8D0]">{{ active.problem }}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Engineering Architecture</h4>
+            <ul class="space-y-2">
+              @for (step of active.architecture; track step) {
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#424245] dark:text-[#C4C8D0]">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                  <span>{{ step }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Measured Impact</h4>
+            <ul class="space-y-2">
+              @for (res of active.impact; track res) {
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F] dark:text-[#F7F8F8] font-medium">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>{{ res }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap gap-1.5">
+            @for (tag of active.tags; track tag) {
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-black/[0.04] dark:bg-white/[0.06] text-[#424245] dark:text-[#C4C8D0]">
+                {{ tag }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
 </div>

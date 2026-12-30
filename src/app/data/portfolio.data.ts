@@ -1,18 +1,27 @@
 export interface ImpactMetric {
-  value: string;
+  targetNumber: number;
+  prefix?: string;
+  suffix: string;
+  displayFallback: string;
   label: string;
-  detail: string;
+  sublabel: string;
+  accent: 'indigo' | 'emerald' | 'cyan' | 'violet';
 }
 
 export interface EnterpriseCaseStudy {
   id: string;
   category: string;
   title: string;
+  shortHook: string;
   metricBadge: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-  span?: 'wide' | 'normal';
+  visualType: 'sql-whatsapp' | 'gps-radar' | 'zero-trust' | 'ledger' | 'kpi-chart' | 'ai-hr';
+  accent: 'indigo' | 'emerald' | 'cyan' | 'violet' | 'amber' | 'rose';
+  span: 'wide' | 'normal';
+  tags: string[];
+  // Deep-dive shown cleanly inside the interactive modal when clicked
+  problem: string;
+  architecture: string[];
+  impact: string[];
 }
 
 export interface FeaturedProject {
@@ -20,8 +29,9 @@ export interface FeaturedProject {
   title: string;
   subtitle: string;
   category: 'dotnet' | 'angular' | 'fullstack';
-  description: string;
-  highlights: string[];
+  hook: string;
+  previewType: 'mvc-gym' | 'api-ecommerce' | 'angular-store' | 'booking-studio';
+  gradient: string;
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
@@ -32,16 +42,15 @@ export interface JourneyItem {
   role: string;
   organization: string;
   organizationUrl?: string;
-  location?: string;
   type: 'work' | 'education' | 'certification';
-  summary: string;
   badge?: string;
+  hook: string;
 }
 
-export interface SkillGroup {
-  title: string;
-  subtitle: string;
-  items: string[];
+export interface SkillItem {
+  name: string;
+  category: 'backend' | 'database' | 'frontend' | 'ai-devops';
+  highlight?: boolean;
 }
 
 export interface CertificationItem {
@@ -49,7 +58,6 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   badge: string;
-  description: string;
   verifyUrl?: string;
   featured?: boolean;
 }
@@ -58,200 +66,251 @@ export const PORTFOLIO_PROFILE = {
   monogram: 'SK',
   name: 'Seif Khaled Abdelsalam',
   shortName: 'Seif Khaled',
-  role: '.NET Full Stack Web Developer',
+  role: '.NET Full Stack Engineer',
+  headlineTop: 'Engineering Systems That',
+  headlineGradient: 'Scale, Protect & Perform.',
   tagline:
-    'Engineering high-concurrency financial platforms, SQL Server performance engines, and modern Angular 19 interfaces — augmented by applied AI workflows.',
+    'Building high-concurrency .NET & SQL Server financial platforms, Angular 22 interfaces, and applied AI workflows.',
   location: 'Cairo, Egypt',
-  availability: 'Open to Senior / Full-Stack .NET & Angular opportunities',
   email: 'seifkhaledabdelsalam@gmail.com',
   phone: '+20 1551115996',
   githubUrl: 'https://github.com/seifln',
   githubHandle: 'seifln',
-  // Update this single line once you customize your LinkedIn slug
   linkedinUrl: 'https://www.linkedin.com/in/seif-khaled-dev/',
   cvUrl: 'Seif_Khaled_Abdelsalam_CV.pdf',
   currentCompany: {
     name: 'The Egyptian Company for Services & Collection, Ltd',
+    shortName: 'Masreya Ltd',
     url: 'https://www.masreyaltd.com/En/index.html',
     role: '.NET Full Stack Web Developer',
     period: 'Aug 2025 — Present',
-    location: 'Cairo, Egypt',
   },
 };
 
+export const MARQUEE_STACK: string[] = [
+  'C# / .NET 8+',
+  'ASP.NET Core',
+  'MS SQL Server Tuning',
+  'Angular 22 (Zoneless)',
+  'Azure Certified DBA',
+  'Entity Framework Core',
+  'TypeScript 6',
+  'Node.js & Baileys',
+  'Docker & CI/CD',
+  'Zero-Trust Security',
+  'AI Coding Agents',
+  'Tailwind CSS & GSAP',
+];
+
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
-    value: '50%+',
-    label: 'Faster MIS Reporting',
-    detail: 'SQL Server execution plans, indexing & SP tuning',
+    targetNumber: 50,
+    suffix: '%+',
+    displayFallback: '50%+',
+    label: 'MIS Latency Cut',
+    sublabel: 'SQL execution plans & indexing',
+    accent: 'emerald',
   },
   {
-    value: '20+',
+    targetNumber: 20,
+    suffix: '+',
+    displayFallback: '20+',
     label: 'Banking Portfolios',
-    detail: 'ACID-compliant financial & collection workflows',
+    sublabel: 'ACID financial workflows',
+    accent: 'indigo',
   },
   {
-    value: '7-Signal',
+    targetNumber: 7,
+    suffix: '-Signal',
+    displayFallback: '7-Signal',
     label: 'Anti-Spoofing GPS',
-    detail: 'Real-time client & server fraud detection engine',
+    sublabel: 'Real-time fraud detection',
+    accent: 'cyan',
   },
   {
-    value: '45m → 2m',
-    label: 'Daily MIS Dispatch',
-    detail: 'Automated WhatsApp delivery to 24+ groups at $0 API cost',
+    targetNumber: 24,
+    suffix: '+ Groups',
+    displayFallback: '24+ Groups',
+    label: '45m → <2m Daily',
+    sublabel: 'Automated WhatsApp MIS bot',
+    accent: 'violet',
   },
 ];
 
 export const ENTERPRISE_CASE_STUDIES: EnterpriseCaseStudy[] = [
   {
-    id: 'core-financial',
-    category: 'Core Enterprise Platform',
-    title: 'Financial Collection, Finance, Audit & Bank Coordination',
-    metricBadge: '20+ Banking Portfolios · 100% Audit Trail',
-    summary:
-      'Engineered mission-critical financial and collection workflows spanning multi-tier debt aging, installment scheduling, Promise-to-Pay (PTP) tracking, settlement rules, collector commissions, financial authorities, and bank dispatch.',
-    highlights: [
-      'Enforced strict decimal precision and ACID rollback boundaries across balance and transaction pipelines.',
-      'Delivered 100% immutable audit trails to eliminate ledger discrepancies and satisfy banking audit compliance.',
-    ],
-    stack: ['C#', '.NET', 'ASP.NET', 'ADO.NET', 'MS SQL Server', 'ACID Transactions'],
-    span: 'wide',
-  },
-  {
     id: 'mis-whatsapp',
     category: 'Performance & Automation',
-    title: 'MIS SQL Optimization & Self-Hosted WhatsApp Dispatcher',
-    metricBadge: '50%+ Faster · 45m → <2m Daily',
-    summary:
-      'Tuned heavy MIS reporting suites (Daily Payment, Target, DCR, Unposted Scores, Comparative Reports) by refactoring MS SQL Server stored procedures, execution plans, and indexing while reducing table locking.',
-    highlights: [
-      'Added single-click bulk multi-bank PDF & ZIP report generation.',
-      'Built a self-hosted Node.js + Express + Baileys WhatsApp service dispatching 4 daily MIS report types to 24+ bank and client groups at zero API cost.',
-    ],
-    stack: ['MS SQL Server', 'Execution Plans', 'C#', 'Node.js', 'Express', 'Baileys'],
+    title: 'MIS SQL Engine & Automated WhatsApp Dispatcher',
+    shortHook: 'Cut heavy SQL report latency by 50%+ and automated daily bank delivery from 45m to under 2m at $0 API cost.',
+    metricBadge: '50%+ Faster · $0 API Cost',
+    visualType: 'sql-whatsapp',
+    accent: 'emerald',
     span: 'wide',
+    tags: ['MS SQL Server', 'C#', 'Node.js', 'Express', 'Baileys'],
+    problem:
+      'High-volume MIS suites (Daily Payment, Target, DCR, Unposted Scores, Comparative Reports) suffered from slow execution, table locking, and 45+ minutes of daily manual distribution to bank groups.',
+    architecture: [
+      'Refactored MS SQL Server stored procedures, execution plans, and indexing strategies to eliminate table scans and locking.',
+      'Built 1-click bulk multi-bank PDF & ZIP export generators in C# / .NET.',
+      'Engineered a self-hosted Node.js + Express + Baileys WhatsApp dispatcher serving 4 daily report types to 24+ bank & client groups.',
+    ],
+    impact: [
+      '50%+ reduction in heavy MIS report load times.',
+      'Daily distribution dropped from 45+ minutes to under 2 minutes.',
+      '$0 ongoing WhatsApp Business API cost.',
+    ],
   },
   {
     id: 'anti-spoofing',
-    category: 'Field Integrity & Security',
-    title: '7-Signal Anti-Spoofing & Mock GPS Detector',
-    metricBadge: '7 Signals · 3 Field Portals',
-    summary:
-      'Eliminated fraudulent field-visit check-ins across DCR, Case Card, and Visit Plans with a multi-layer client and server geolocation verification engine.',
-    highlights: [
-      'Inspects OS mock flags, synthetic accuracy/altitude floats, zero-jitter GPS streams, cell-tower divergence, impossible travel speeds, DOM tampering, and EXIF metadata.',
-      'Automatically rejects spoofed visits and logs violations in real time.',
+    category: 'Field Integrity',
+    title: '7-Signal Anti-Spoofing Mock GPS Detector',
+    shortHook: 'Real-time client + server fraud defense catching spoofed field visits across 3 enterprise portals.',
+    metricBadge: '7 Verification Signals',
+    visualType: 'gps-radar',
+    accent: 'cyan',
+    span: 'normal',
+    tags: ['C#', 'JavaScript', 'Geolocation', 'EXIF', 'SQL Server'],
+    problem:
+      'Fraudulent field-visit check-ins via fake GPS apps compromised field collection accuracy across DCR, Case Card, and Visit Plans.',
+    architecture: [
+      'Multi-layer engine analyzing OS mock flags, synthetic accuracy/altitude floats, and zero-jitter GPS streams.',
+      'Cross-validates cell-tower divergence, impossible travel speeds, DOM tampering, and image EXIF metadata.',
     ],
-    stack: ['C#', 'JavaScript', 'Geolocation API', 'EXIF Analysis', 'SQL Server'],
+    impact: [
+      'Automatically rejects spoofed check-ins before database persistence.',
+      'Logs real-time security violations across all 3 field portals.',
+    ],
   },
   {
-    id: 'device-gateway',
-    category: 'Zero-Trust Access Control',
+    id: 'zero-trust',
+    category: 'Zero-Trust Security',
     title: 'Device-Verified Login Security Gateway',
-    metricBadge: '2 Enterprise Systems · 10+ LAN Subnets',
-    summary:
-      'Architected a zero-trust login verification and admin device-approval gateway across the Collection and Legal enterprise platforms.',
-    highlights: [
-      'Combines CAPTCHA, SQL-injection filtering, LAN vs. external IP classification, hardware/browser fingerprinting, and persistent client-vault tokens.',
-      'Admin Pending / Approved / Blocked controls block unauthorized remote devices while keeping office login seamless.',
+    shortHook: 'Hardware-fingerprinted access control across 2 enterprise platforms and 10+ corporate LAN subnets.',
+    metricBadge: '10+ LAN Subnets Protected',
+    visualType: 'zero-trust',
+    accent: 'indigo',
+    span: 'normal',
+    tags: ['ASP.NET', 'C#', 'Fingerprinting', 'Zero-Trust'],
+    problem:
+      'Needed strict prevention of unauthorized remote logins across Collection and Legal systems without slowing down trusted office workstations.',
+    architecture: [
+      'Combines CAPTCHA, SQL-injection filtering, LAN vs. external IP classification, and hardware/browser fingerprinting.',
+      'Persistent client-vault tokens paired with Pending, Approved, and Blocked admin approval workflows.',
     ],
-    stack: ['ASP.NET', 'C#', 'Fingerprinting', 'LAN Subnet Rules', 'Security'],
+    impact: [
+      'Blocked unauthorized external device access across 2 mission-critical platforms.',
+      'Preserved frictionless login experience for verified office workstations.',
+    ],
+  },
+  {
+    id: 'core-financial',
+    category: 'Core Financial Engine',
+    title: 'Banking Collection, Audit & Settlement Core',
+    shortHook: 'ACID-compliant debt aging, PTP scheduling, commissions & bank dispatch across 20+ banking portfolios.',
+    metricBadge: '20+ Portfolios · 100% Audit',
+    visualType: 'ledger',
+    accent: 'violet',
+    span: 'wide',
+    tags: ['C#', '.NET', 'ADO.NET', 'SQL Server', 'ACID'],
+    problem:
+      'Multi-bank collection operations required ironclad balance accuracy, complex settlement rules, and audit-ready financial traceability.',
+    architecture: [
+      'Engineered multi-tier debt aging, installment scheduling, Promise-to-Pay (PTP) tracking, and collector commission rules.',
+      'Enforced strict decimal precision, ACID rollback boundaries, and 100% immutable audit trails on every transaction.',
+    ],
+    impact: [
+      'Eliminated ledger discrepancies across 20+ active banking portfolios.',
+      'Achieved full compliance with banking audit requirements.',
+    ],
   },
   {
     id: 'kpi-dashboard',
-    category: 'Executive UX & Analytics',
-    title: 'Role-Based KPI Dashboard & System-Wide Dark Mode',
-    metricBadge: 'Dynamic Role Scope · Live Charts',
-    summary:
-      'Redesigned the enterprise Home experience with dynamic, role-scoped KPIs and interactive visualizations that automatically adapt to each employee’s hierarchy and assigned portfolio scope.',
-    highlights: [
-      'Rolled out a persistent, system-wide Dark Mode theme across the entire platform.',
+    category: 'Executive Analytics',
+    title: 'Role-Scoped KPI Dashboard & Dark Mode',
+    shortHook: 'Dynamic hierarchy-aware charts and persistent platform-wide Dark Mode tailored to every employee role.',
+    metricBadge: 'Real-Time Role Analytics',
+    visualType: 'kpi-chart',
+    accent: 'amber',
+    span: 'normal',
+    tags: ['Interactive Charts', 'Role-Based UI', 'Dark Mode'],
+    problem:
+      'Static legacy home pages lacked executive visibility and role-tailored performance tracking.',
+    architecture: [
+      'Redesigned the enterprise Home dashboard with live charts adapting dynamically to user role, hierarchy, and assigned scope.',
+      'Rolled out a persistent, system-wide Dark Mode theme across the entire web platform.',
     ],
-    stack: ['JavaScript', 'Interactive Charts', 'Role-Based UI', 'CSS Architecture'],
+    impact: [
+      'Instant tailored KPI visibility for executives, managers, and collectors.',
+      'Modernized daily ergonomics across the organization.',
+    ],
   },
   {
-    id: 'hr-legal',
-    category: 'Internal Operations',
-    title: 'Internal HR (ZKAccess Biometrics) & Legal Workflows',
-    metricBadge: '100% Change-History Audit',
-    summary:
-      'Enhanced internal HR and legal platforms integrating ZKAccess biometric attendance logs, leave/mission/permission approvals, branch administration, and litigation case tracking.',
-    highlights: [
-      'Cut manual HR and legal paperwork while enforcing full change-history auditing.',
+    id: 'ai-hr',
+    category: 'Applied AI & Internal Ops',
+    title: 'Enterprise AI Roadmap, Biometric HR & Legal',
+    shortHook: 'Hybrid ML/LLM + PII Masking architecture alongside ZKAccess biometric HR and litigation workflows.',
+    metricBadge: 'Hybrid ML/LLM · Biometrics',
+    visualType: 'ai-hr',
+    accent: 'rose',
+    span: 'normal',
+    tags: ['AI Agents', 'PII Masking', 'ZKAccess', 'OCR'],
+    problem:
+      'Enterprise teams needed a compliant AI adoption blueprint plus automated internal HR and legal case management.',
+    architecture: [
+      'Authored an enterprise AI Transformation Roadmap: Hybrid ML/LLM, PII Masking, Propensity-to-Pay, MIS Copilot, and OCR.',
+      'Integrated ZKAccess biometric attendance logs, leave/mission approvals, and litigation status tracking with 100% change auditing.',
     ],
-    stack: ['C#', 'ASP.NET', 'ZKAccess Biometrics', 'SQL Server', 'Workflow Automation'],
+    impact: [
+      'Accelerated delivery using AI coding agents under strict enterprise standards.',
+      'Eliminated manual HR and legal paperwork with full audit compliance.',
+    ],
   },
 ];
-
-export const AI_ARCHITECTURE_HIGHLIGHT = {
-  badge: 'Applied AI Engineering',
-  title: 'Enterprise AI Transformation Roadmap & Agent Workflows',
-  description:
-    'Authored an enterprise AI transformation architecture covering Hybrid ML/LLM pipelines, PII Masking for banking compliance, Propensity-to-Pay scoring, MIS Copilot, and automated OCR — while actively leveraging AI coding agents and custom agentic workflows to accelerate delivery under strict enterprise standards.',
-  pillars: [
-    'Hybrid ML / LLM Architecture',
-    'Banking-Grade PII Masking',
-    'Propensity-to-Pay Modeling',
-    'MIS Copilot & OCR Pipelines',
-    'AI Coding Agents & Workflows',
-  ],
-};
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: 'gym-management',
     title: 'Gym Management System',
-    subtitle: 'ASP.NET MVC & Web API · Enterprise Patterns',
+    subtitle: 'ASP.NET MVC & Web API',
     category: 'dotnet',
-    description:
-      'Unit-tested RESTful management platform automating member onboarding, membership plans, class scheduling, and payment tracking to eliminate manual gym administration.',
-    highlights: [
-      'Clean Repository & Unit-of-Work architecture with EF Core & SQL Server',
-      'JWT role-based authorization & full Swagger/OpenAPI documentation',
-    ],
-    stack: ['C#', 'ASP.NET MVC', 'Web API', 'EF Core', 'SQL Server', 'JWT', 'Swagger'],
+    hook: 'Unit-tested Repository & Unit-of-Work platform with JWT RBAC, Swagger/OpenAPI, memberships, classes & payments.',
+    previewType: 'mvc-gym',
+    gradient: 'from-indigo-500/20 via-violet-500/10 to-transparent',
+    stack: ['C#', 'ASP.NET MVC', 'EF Core', 'SQL Server', 'JWT', 'Swagger'],
     githubUrl: 'https://github.com/seifln/C44-G03-MVCFULL',
   },
   {
     id: 'ecommerce-api',
     title: 'E-Commerce Web API',
-    subtitle: 'ASP.NET Core · Dockerized Backend',
+    subtitle: 'ASP.NET Core · Dockerized',
     category: 'dotnet',
-    description:
-      'Scalable ASP.NET Core Web API covering product catalog, cart & checkout, complete order lifecycle, JWT security, EF Core persistence, automated tests, and Docker-ready CI/CD workflows.',
-    highlights: [
-      'Production-ready REST architecture with OpenAPI / Swagger specs',
-      'Containerized with Docker for consistent local and CI/CD deployment',
-    ],
-    stack: ['ASP.NET Core', 'C#', 'EF Core', 'SQL Server', 'Docker', 'JWT', 'CI/CD'],
+    hook: 'Scalable REST API with catalog, cart, order lifecycle, JWT security, automated tests & Docker CI/CD.',
+    previewType: 'api-ecommerce',
+    gradient: 'from-cyan-500/20 via-blue-500/10 to-transparent',
+    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Docker', 'CI/CD', 'JWT'],
     githubUrl: 'https://github.com/seifln/C44-G03-API',
   },
   {
     id: 'fresh-cart',
-    title: 'Fresh Cart E-Commerce App',
-    subtitle: 'Angular 19 · Responsive Storefront',
+    title: 'Fresh Cart E-Commerce',
+    subtitle: 'Angular · Live Storefront',
     category: 'angular',
-    description:
-      'Modern Angular 19 e-commerce storefront featuring real-time product filtering, reactive cart state management, secure authentication, and seamless RESTful API checkout flows.',
-    highlights: [
-      'Built with Angular 19 & TypeScript for fast client-side navigation',
-      'Deployed live on Vercel with responsive desktop & mobile layouts',
-    ],
-    stack: ['Angular 19', 'TypeScript', 'RESTful API', 'Tailwind CSS', 'Vercel'],
+    hook: 'Responsive storefront with real-time filtering, reactive cart state, secure auth & REST API checkout.',
+    previewType: 'angular-store',
+    gradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
+    stack: ['Angular 19', 'TypeScript', 'REST API', 'Tailwind', 'Vercel'],
     githubUrl: 'https://github.com/seifln/Ecommerce-Route',
     liveUrl: 'https://ecommerce-route-eight.vercel.app',
   },
   {
     id: 'place-the-studio',
-    title: 'Place The Studio — Booking System',
-    subtitle: 'Full-Stack React + Node.js + MongoDB',
+    title: 'Place The Studio',
+    subtitle: 'Full-Stack Booking Platform',
     category: 'fullstack',
-    description:
-      'End-to-end studio reservation platform with multi-role JWT auth (customers, instructors, staff, admins), class scheduling, payment packages, promo codes, automated email confirmations, and booking analytics.',
-    highlights: [
-      '4-role permission system eliminating manual reservation coordination',
-      'Automated email confirmations, promo validation & live analytics dashboard',
-    ],
+    hook: '4-role JWT booking engine with scheduling, payment packages, promo codes, email automation & analytics.',
+    previewType: 'booking-studio',
+    gradient: 'from-fuchsia-500/20 via-rose-500/10 to-transparent',
     stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     githubUrl: 'https://github.com/seifln/PlaceTheStudio-BookingSystem',
     liveUrl: 'https://place-the-studio-booking-system-cdu.vercel.app/',
@@ -264,143 +323,88 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
     role: '.NET Full Stack Web Developer',
     organization: 'The Egyptian Company for Services & Collection, Ltd',
     organizationUrl: 'https://www.masreyaltd.com/En/index.html',
-    location: 'Cairo, Egypt',
     type: 'work',
-    badge: 'Current Role',
-    summary:
-      'Architecting and optimizing enterprise Financial Collection, MIS, Audit, Security Gateway, Anti-Spoofing GPS, HR, and Legal platforms across 20+ banking portfolios.',
+    badge: 'Current',
+    hook: 'Leading enterprise Financial Collection, SQL MIS tuning, Anti-Spoofing GPS, Zero-Trust Security & AI workflows.',
   },
   {
     period: 'Nov 2025',
-    role: 'Full Stack Web Development Diploma',
+    role: 'Full Stack Diploma (Angular & .NET)',
     organization: 'Route Academy',
-    location: 'Frontend: Angular · Backend: .NET',
     type: 'certification',
-    summary:
-      'Intensive full-stack engineering track covering Clean Architecture, ASP.NET Core Web API, MVC, Entity Framework Core, SQL Server, and modern Angular.',
+    hook: 'Clean Architecture, ASP.NET Core Web API, MVC, EF Core, SQL Server & modern Angular.',
   },
   {
     period: 'Sep 2021 — May 2025',
-    role: 'B.Sc. in Business Information Systems (BIS)',
+    role: 'B.Sc. Business Information Systems (BIS)',
     organization: 'Helwan University',
-    location: 'Cairo, Egypt',
     type: 'education',
-    badge: 'GPA 3.5 / 4.0 · Excellent',
-    summary:
-      'Bridging software engineering, relational database architecture, financial systems, and enterprise business operations.',
-  },
-  {
-    period: 'May 2024',
-    role: 'Introduction to Computer Science Diploma',
-    organization: 'Route Academy',
-    type: 'certification',
-    summary:
-      'Core computer science foundations in algorithms, data structures, OOP, and problem solving.',
+    badge: 'GPA 3.5 / 4.0',
+    hook: 'Graduated with Excellent honors bridging software architecture, databases, and financial operations.',
   },
   {
     period: 'Apr 2023',
-    role: 'Microsoft Certified: Azure Database Administrator Associate',
-    organization: 'Microsoft',
+    role: 'Azure Database Administrator Associate',
+    organization: 'Microsoft Certified',
     type: 'certification',
-    badge: 'Verified Credential',
-    summary:
-      'Validated expertise in Azure SQL, SQL Server performance tuning, high availability, security, and database administration.',
+    badge: 'Verified',
+    hook: 'Production SQL Server & Azure SQL tuning, indexing, high availability, and security.',
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    title: 'Backend & Architecture',
-    subtitle: 'Enterprise .NET & APIs',
-    items: [
-      'C#',
-      '.NET 8+',
-      'ASP.NET Core',
-      'ASP.NET MVC',
-      'ASP.NET WebForms',
-      'RESTful Web API',
-      'Entity Framework Core',
-      'ADO.NET',
-      'LINQ',
-      'Node.js',
-      'Express',
-      'Clean Architecture',
-      'OOP',
-    ],
-  },
-  {
-    title: 'Database & Performance',
-    subtitle: 'Azure Certified DBA',
-    items: [
-      'MS SQL Server',
-      'Azure SQL',
-      'Stored Procedures',
-      'Indexing & Query Tuning',
-      'Execution Plans',
-      'Relational Schema Design',
-      'ACID Transactions',
-      'MongoDB',
-    ],
-  },
-  {
-    title: 'Frontend & Experience',
-    subtitle: 'Modern Web UI',
-    items: [
-      'Angular 19',
-      'TypeScript',
-      'JavaScript (ES6+)',
-      'React',
-      'Vite',
-      'Tailwind CSS',
-      'GSAP',
-      'Bootstrap',
-      'HTML5 & CSS3',
-      'AJAX & DOM',
-    ],
-  },
-  {
-    title: 'AI, Security & DevOps',
-    subtitle: 'Modern Delivery Stack',
-    items: [
-      'AI Coding Agents',
-      'Prompt Engineering',
-      'Docker',
-      'CI/CD',
-      'JWT & Zero-Trust Auth',
-      'Git & GitHub',
-      'Swagger / OpenAPI',
-      'Postman',
-      'Baileys (WhatsApp)',
-    ],
-  },
+export const SKILLS_LIST: SkillItem[] = [
+  { name: 'C#', category: 'backend', highlight: true },
+  { name: '.NET 8+', category: 'backend', highlight: true },
+  { name: 'ASP.NET Core', category: 'backend', highlight: true },
+  { name: 'ASP.NET MVC & WebForms', category: 'backend' },
+  { name: 'RESTful Web API', category: 'backend', highlight: true },
+  { name: 'EF Core & ADO.NET', category: 'backend' },
+  { name: 'Clean Architecture', category: 'backend' },
+  { name: 'Node.js & Express', category: 'backend' },
+
+  { name: 'MS SQL Server', category: 'database', highlight: true },
+  { name: 'Azure SQL', category: 'database', highlight: true },
+  { name: 'Execution Plans & Indexing', category: 'database', highlight: true },
+  { name: 'Stored Procedures', category: 'database' },
+  { name: 'ACID Transactions', category: 'database' },
+  { name: 'MongoDB', category: 'database' },
+
+  { name: 'Angular 22 (Zoneless)', category: 'frontend', highlight: true },
+  { name: 'TypeScript', category: 'frontend', highlight: true },
+  { name: 'React & Vite', category: 'frontend' },
+  { name: 'Tailwind CSS', category: 'frontend', highlight: true },
+  { name: 'GSAP Animations', category: 'frontend' },
+  { name: 'JavaScript (ES6+)', category: 'frontend' },
+
+  { name: 'AI Coding Agents', category: 'ai-devops', highlight: true },
+  { name: 'Prompt Engineering', category: 'ai-devops' },
+  { name: 'Docker & CI/CD', category: 'ai-devops', highlight: true },
+  { name: 'JWT & Zero-Trust Auth', category: 'ai-devops' },
+  { name: 'Swagger / OpenAPI', category: 'ai-devops' },
+  { name: 'Baileys (WhatsApp)', category: 'ai-devops' },
+  { name: 'Git & GitHub', category: 'ai-devops' },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    title: 'Microsoft Certified: Azure Database Administrator Associate',
-    issuer: 'Microsoft',
-    date: 'April 2023',
-    badge: 'Microsoft Certified',
-    description:
-      'Official Microsoft certification validating production skills in SQL Server & Azure SQL administration, indexing, query performance optimization, security, and high availability.',
+    title: 'Azure Database Administrator Associate',
+    issuer: 'Microsoft Certified',
+    date: 'Apr 2023',
+    badge: 'Verified Credential',
     verifyUrl:
       'https://learn.microsoft.com/en-gb/users/seifeldenkhaledabdelsalamabdelfatt-4098/credentials/1ce6f7436df263e2',
     featured: true,
   },
   {
-    title: 'Full Stack Web Development Diploma (Angular & .NET)',
-    issuer: 'Route Academy',
-    date: 'November 2025',
-    badge: 'Full-Stack Diploma',
-    description:
-      'End-to-end engineering specialization building scalable .NET APIs, MVC applications, and Angular frontends.',
+    title: 'Full Stack Web Development Diploma',
+    issuer: 'Route Academy · Angular & .NET',
+    date: 'Nov 2025',
+    badge: 'Full-Stack',
   },
   {
     title: 'Introduction to Computer Science Diploma',
     issuer: 'Route Academy',
     date: 'May 2024',
-    badge: 'CS Foundations',
-    description:
-      'Strong foundation in C++, object-oriented programming, data structures, and algorithmic problem solving.',
+    badge: 'CS Core',
   },
 ];
