@@ -1,9 +1,9 @@
 # Seif Khaled Abdelsalam — Developer Portfolio
 
-Minimalist personal engineering portfolio built with **Angular 19**, **Tailwind CSS**, and **GSAP**, designed with a Linear / Apple-inspired aesthetic featuring Dark & Light mode, GSAP scroll reveals, interactive project filtering, and enterprise engineering case studies.
+Minimalist personal engineering portfolio built with **Angular 22 (Zoneless)**, **Tailwind CSS**, and **GSAP**, designed with a Linear / Apple-inspired aesthetic featuring Dark & Light mode, GSAP scroll reveals, interactive project filtering, and enterprise engineering case studies.
 
 ## Tech Stack
-- **Framework:** Angular 19 (Standalone Components, Signals, `@for` / `@if` control flow)
+- **Framework:** Angular 22 (Zoneless Change Detection, Standalone Components, Signals, `@for` / `@if` control flow)
 - **Styling:** Tailwind CSS v3 + Inter & JetBrains Mono typography
 - **Motion:** GSAP 3 + ScrollTrigger (with `prefers-reduced-motion` support)
 - **Deployment:** Vercel
