@@ -180,70 +180,92 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           '-=0.45'
         );
 
-      // 2. Animated KPI Counters on scroll
+      // 2. Animated KPI Counters (replays cleanly in both scroll directions)
       const counterTrigger = this.portfolioRoot.nativeElement.querySelector('.metrics-strip');
       if (counterTrigger) {
+        let counterTweens: gsap.core.Tween[] = [];
+        const runCounters = () => {
+          counterTweens.forEach((t) => t.kill());
+          counterTweens = [];
+          const state = this.metrics.map(() => ({ val: 0 }));
+          this.animatedCounts.set(this.metrics.map(() => 0));
+          this.metrics.forEach((metric, index) => {
+            const tween = gsap.to(state[index], {
+              val: metric.targetNumber,
+              duration: 1.1,
+              delay: index * 0.06,
+              ease: 'power3.out',
+              onUpdate: () => {
+                this.animatedCounts.update((arr) => {
+                  const next = [...arr];
+                  next[index] = Math.round(state[index].val);
+                  return next;
+                });
+              },
+            });
+            counterTweens.push(tween);
+          });
+        };
+
         ScrollTrigger.create({
           trigger: counterTrigger,
-          start: 'top 88%',
-          once: true,
-          onEnter: () => {
-            const state = this.metrics.map(() => ({ val: 0 }));
-            this.animatedCounts.set(this.metrics.map(() => 0));
-            this.metrics.forEach((metric, index) => {
-              gsap.to(state[index], {
-                val: metric.targetNumber,
-                duration: 1.35,
-                delay: index * 0.08,
-                ease: 'power3.out',
-                onUpdate: () => {
-                  this.animatedCounts.update((arr) => {
-                    const next = [...arr];
-                    next[index] = Math.round(state[index].val);
-                    return next;
-                  });
-                },
-              });
-            });
-          },
+          start: 'top 90%',
+          end: 'bottom 10%',
+          onEnter: runCounters,
+          onEnterBack: runCounters,
         });
       }
 
-      // 3. Bento & Section Kinetic Reveals (scale + glide)
+      // 3. Bidirectional Bento & Section Reveals (smoothly unfolds scrolling down AND up, zero CSS snap)
       const revealEls = gsap.utils.toArray<HTMLElement>('.gsap-reveal');
       revealEls.forEach((el) => {
-        gsap.from(el, {
-          y: 30,
-          scale: 0.98,
-          opacity: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true,
+        gsap.fromTo(
+          el,
+          {
+            y: 34,
+            scale: 0.97,
+            opacity: 0,
+            willChange: 'transform, opacity',
           },
-        });
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.68,
+            ease: 'power3.out',
+            overwrite: 'auto',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              end: 'bottom 8%',
+              toggleActions: 'play reverse play reverse',
+            },
+          }
+        );
       });
 
-      // 4. SQL Before/After bar chart growth animation
+      // 4. SQL Before/After bar chart growth animation (bidirectional)
       const sqlBars = gsap.utils.toArray<HTMLElement>('.sql-bar-grow');
       sqlBars.forEach((bar) => {
-        gsap.from(bar, {
-          scaleX: 0,
-          transformOrigin: 'left center',
-          duration: 1.15,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: bar,
-            start: 'top 88%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          bar,
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.95,
+            ease: 'power3.out',
+            overwrite: 'auto',
+            scrollTrigger: {
+              trigger: bar,
+              start: 'top 92%',
+              end: 'bottom 8%',
+              toggleActions: 'play reverse play reverse',
+            },
+          }
+        );
       });
 
-      // 5. Journey timeline glowing beam draw
+      // 5. Journey timeline glowing beam draw (already bidirectional via scrub)
       const timelineLine = this.portfolioRoot.nativeElement.querySelector('.timeline-progress');
       if (timelineLine) {
         gsap.fromTo(
@@ -261,6 +283,9 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           }
         );
       }
+
+      // Ensure accurate trigger math after web fonts/layout settle
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, this.portfolioRoot.nativeElement);
   }
 
@@ -295,10 +320,12 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   setFilter(filter: ProjectFilter): void {
     this.activeFilter.set(filter);
+    setTimeout(() => ScrollTrigger.refresh(), 60);
   }
 
   setSkillTab(tab: SkillFilter): void {
     this.activeSkillTab.set(tab);
+    setTimeout(() => ScrollTrigger.refresh(), 60);
   }
 
   toggleMobileMenu(): void {
