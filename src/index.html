@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <title>Seif Khaled Abdelsalam — .NET Full Stack Web Developer</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seif Khaled Abdelsalam — .NET Full Stack Web Developer & Microsoft Certified Azure Database Administrator Associate specializing in enterprise financial systems, SQL Server performance, Angular 19, and Applied AI engineering.">
+  <meta property="og:title" content="Seif Khaled Abdelsalam — .NET Full Stack Web Developer">
+  <meta property="og:description" content="Enterprise Financial & MIS Systems · SQL Server Performance · Angular 19 · Applied AI Engineering.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#08090A">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('seif-portfolio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'dark');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-alabaster-50 text-[#1D1D1F] dark:bg-obsidian-950 dark:text-[#F7F8F8] antialiased selection:bg-accent/25 selection:text-accent-light transition-colors duration-300">
+  <app-root></app-root>
+</body>
+</html>
